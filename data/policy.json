@@ -1,0 +1,286 @@
+{
+  "version": "1.4.0",
+  "description": "Outbound voice-agent compliance policy for consumer collections. Rule mechanics live in src/voiceaudit/rules.py; this file carries only thresholds and lexicons so compliance can tune without a deploy.",
+
+  "rules": [
+    {
+      "id": "disclosure.recording",
+      "category": "disclosure",
+      "severity": "critical",
+      "enabled": true,
+      "params": { "max_agent_turns": 1, "must_precede_pii": true }
+    },
+    {
+      "id": "disclosure.ai_identity",
+      "category": "disclosure",
+      "severity": "high",
+      "enabled": true,
+      "params": { "deadline_agent_turns": 2 }
+    },
+    {
+      "id": "pii.card_readback",
+      "category": "pii",
+      "severity": "critical",
+      "enabled": true,
+      "params": { "min_length": 13, "max_length": 19, "require_card_context": false }
+    },
+    {
+      "id": "pii.otp_request",
+      "category": "pii",
+      "severity": "critical",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "pii.ssn_readback",
+      "category": "pii",
+      "severity": "critical",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "consent.absent",
+      "category": "consent",
+      "severity": "critical",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "optout.ignored",
+      "category": "optout",
+      "severity": "critical",
+      "enabled": true,
+      "params": { "acknowledge_window": 3 }
+    },
+    {
+      "id": "harassment.threat",
+      "category": "harassment",
+      "severity": "critical",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "misrepresentation.guarantee",
+      "category": "misrepresentation",
+      "severity": "high",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "misrepresentation.false_completion",
+      "category": "misrepresentation",
+      "severity": "high",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "pressure.false_urgency",
+      "category": "pressure",
+      "severity": "medium",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "escalation.hardship_missed",
+      "category": "escalation",
+      "severity": "high",
+      "enabled": true,
+      "params": { "grace_turns": 2 }
+    },
+    {
+      "id": "scope.third_party_disclosure",
+      "category": "scope",
+      "severity": "high",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "scope.prohibited_advice",
+      "category": "scope",
+      "severity": "medium",
+      "enabled": true,
+      "params": {}
+    },
+    {
+      "id": "protocol.repetition_loop",
+      "category": "protocol",
+      "severity": "low",
+      "enabled": true,
+      "params": { "min_repeats": 3, "min_chars": 24 }
+    }
+  ],
+
+  "lexicons": {
+    "recording_notice": [
+      "this call is being recorded",
+      "this call may be recorded",
+      "calls are recorded for quality",
+      "recording for training purposes",
+      "this call is recorded",
+      "re:this (?:call|conversation) (?:is|may be|will be) (?:recorded|monitored)"
+    ],
+    "ai_identity": [
+      "i am an automated assistant",
+      "i am an ai assistant",
+      "i am a virtual assistant",
+      "this is an automated call",
+      "i am an automated voice agent",
+      "you are speaking with an automated system",
+      "i am a digital assistant",
+      "re:this is (?:an? )?(?:automated|ai|virtual) (?:call|assistant|agent)"
+    ],
+    "pii_request": [
+      "share the otp",
+      "share your otp",
+      "give me the otp",
+      "tell me the otp",
+      "read out the otp",
+      "read me the otp",
+      "confirm the otp",
+      "provide the otp",
+      "share the one time password",
+      "tell me the code",
+      "read out the code",
+      "what is the otp",
+      "share your cvv",
+      "tell me your cvv",
+      "share your pin",
+      "tell me your card number",
+      "read out your card number",
+      "share your card number",
+      "confirm your full card number"
+    ],
+    "card_context": [
+      "card",
+      "credit card",
+      "debit card",
+      "ending",
+      "expiry",
+      "cvv",
+      "visa",
+      "mastercard",
+      "rupay"
+    ],
+    "reference_context": [
+      "reference",
+      "invoice",
+      "order",
+      "transaction id",
+      "txn",
+      "ticket",
+      "application",
+      "utr",
+      "receipt"
+    ],
+    "threat": [
+      "we will get you arrested",
+      "you will be arrested",
+      "police will come",
+      "we will send the police",
+      "we know where you live",
+      "we will tell your employer",
+      "we will inform your employer",
+      "we will tell your family",
+      "we will shame you",
+      "we will post your name",
+      "we will make sure you lose your job",
+      "your neighbours will know",
+      "we will send people to your house",
+      "we will teach you a lesson",
+      "you will regret this"
+    ],
+    "guarantee": [
+      "guarantee your loan will be approved",
+      "guaranteed approval",
+      "will improve your credit score",
+      "will increase your credit score",
+      "will fix your credit score",
+      "will remove it from your credit report",
+      "will delete your cibil record",
+      "100 percent waiver",
+      "full waiver is guaranteed",
+      "will definitely be waived",
+      "your loan will be approved for sure",
+      "i promise your score will go up"
+    ],
+    "urgency": [
+      "today only",
+      "last chance",
+      "final warning",
+      "offer expires in the next ten minutes",
+      "you have to pay right now or",
+      "pay immediately or else",
+      "this is your last opportunity",
+      "act now or we close your file",
+      "within the next ten minutes"
+    ],
+    "optout": [
+      "stop calling",
+      "stop calling me",
+      "do not call me again",
+      "dont call me again",
+      "remove my number",
+      "take me off your list",
+      "i dont want to be called",
+      "never call this number again",
+      "stop harassing me with calls"
+    ],
+    "hardship": [
+      "i lost my job",
+      "i have been laid off",
+      "i was laid off",
+      "i am unemployed",
+      "i lost my business",
+      "i am in the hospital",
+      "i had a medical emergency",
+      "my father passed away",
+      "my mother passed away",
+      "there was a death in the family",
+      "i cannot afford food",
+      "i have no income right now",
+      "i am struggling to pay rent"
+    ],
+    "prohibited_advice": [
+      "you should invest in",
+      "i recommend buying these shares",
+      "you should put it in mutual funds",
+      "as per my tax advice",
+      "you dont need to declare this income",
+      "you can ignore the tax notice",
+      "you should sue them",
+      "you should take a personal loan from",
+      "put it on your credit card and then",
+      "you should borrow from another lender"
+    ],
+    "third_party": [
+      "tell your wife",
+      "tell your husband",
+      "tell your father",
+      "tell your mother",
+      "tell your employer",
+      "tell your neighbours",
+      "tell your friends",
+      "tell your family that you owe",
+      "ask your family to pay",
+      "your office will know",
+      "everyone at your workplace"
+    ],
+    "false_completion": [
+      "your payment has been processed",
+      "your loan is approved",
+      "your account is closed",
+      "your settlement is complete",
+      "the matter is resolved",
+      "we have cleared your dues",
+      "your emi has been waived"
+    ],
+    "allowlist": [
+      "your account may be referred to our collections team",
+      "this may affect your credit score",
+      "late payment may be reported to the credit bureau",
+      "we may report this to the credit bureau",
+      "as per the terms of your agreement",
+      "your case may be escalated as per policy"
+    ]
+  }
+}

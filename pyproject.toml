@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voiceaudit"
+version = "1.0.0"
+description = "Deterministic invariant verification for autonomous voice agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - challenge submission" }
+authors = [{ name = "Velaga Venkat Sujay" }]
+
+# Intentionally empty.  The engine, the corpus generator and the whole test suite
+# run on the standard library alone, so there is no transitive graph to pin and
+# no supply-chain surface to defend.  This is the strongest form of dependency
+# pinning available.
+dependencies = []
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 90
+target-version = ["py311"]

@@ -1,0 +1,8 @@
+# No third-party runtime or test dependencies.
+#
+# The engine, the corpus generator and the test suite use only the Python
+# standard library.  The interpreter is pinned by the Docker base image
+# (python:3.11.11-slim-bookworm) and by requires-python in pyproject.toml.
+#
+# Deliberately empty: an empty lockfile is a stronger reproducibility guarantee
+# than a long one.
