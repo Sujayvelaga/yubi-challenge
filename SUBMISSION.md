@@ -2,7 +2,7 @@
 
 **Candidate Name:** Velaga Venkat Sujay
 **Institution & Roll Identifier:** Vellore Institute of Technology | 23BCT0191
-**GitHub Repository Link:** `<fill after pushing>`
+**GitHub Repository Link:** `https://github.com/Sujayvelaga/yubi-challenge`
 **Target Commit Hash:** `ddfb83362f325d8d5f90b2e279d7fa0d7af72385`
 
 ## 1. Problem Definition
